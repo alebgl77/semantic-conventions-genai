@@ -21,6 +21,11 @@ from the token usage the provider reported before then, including usage reported
 after the last output chunk. If the stream ends early, these counts can be lower
 than the tokens actually used.
 
+The start call of a background generation is not an inference span. The layer
+that owns the start call, the polls, and completion, or that can reliably tell
+where one inference begins and ends, SHOULD record one inference span with the
+final response attributes and token usage.
+
 One client call may involve multiple inference operations. The model provider,
 when instrumented, may record them as nested client inference spans or other
 spans describing its internal processing.
